@@ -1,0 +1,14 @@
+{
+  "name": "motion-templates",
+  "version": "1.0.0",
+  "description": "HTML motion templates editor + MP4 exporter",
+  "type": "module",
+  "scripts": {
+    "start":  "node server.js",
+    "export": "node export-mp4.js"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "puppeteer": "^25.0.0"
+  }
+}

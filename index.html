@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Motion Templates</title>
+  <style>
+    :root {
+      --bg: #0d0d0d; --surface: #161616; --surface2: #1e1e1e;
+      --border: #2a2a2a; --accent: #6366f1; --accent-bg: rgba(99,102,241,0.12);
+      --text: #e5e5e5; --muted: #666;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background:var(--bg); color:var(--text);
+      font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      height:100vh; display:grid; grid-template-rows:52px 1fr; overflow:hidden;
+    }
+
+    /* Header */
+    header {
+      background:var(--surface); border-bottom:1px solid var(--border);
+      display:flex; align-items:center; padding:0 20px; gap:10px;
+    }
+    .logo { font-size:15px; font-weight:700; letter-spacing:-0.02em; }
+    .logo em { color:var(--accent); font-style:normal; }
+    .sep { width:1px; height:18px; background:var(--border); margin:0 4px; }
+    .badge {
+      font-size:11px; color:var(--muted); background:var(--surface2);
+      border:1px solid var(--border); padding:3px 8px; border-radius:99px;
+    }
+    .spacer { flex:1; }
+    .btn {
+      padding:7px 14px; border-radius:6px; border:none;
+      cursor:pointer; font-size:13px; font-weight:500; transition:opacity 0.15s;
+    }
+    .btn:hover { opacity:0.85; }
+    .btn-ghost  { background:transparent; color:var(--muted); border:1px solid var(--border); }
+    .btn-mp4    { background:#2a2a2a; color:#555; cursor:default; }
+    .server-mode .btn-mp4 { background:#16a34a; color:#fff; cursor:pointer; }
+    .server-mode .btn-mp4:hover { opacity:0.85; }
+
+    /* Layout */
+    .main { display:grid; grid-template-columns:290px 1fr; overflow:hidden; }
+
+    /* Sidebar */
+    aside {
+      background:var(--surface); border-right:1px solid var(--border);
+      overflow-y:auto; padding-bottom:80px;
+    }
+    aside::-webkit-scrollbar { width:4px; }
+    aside::-webkit-scrollbar-thumb { background:var(--border); border-radius:2px; }
+
+    .sec { padding:14px 16px; border-bottom:1px solid var(--border); }
+    .sec:last-child { border-bottom:none; }
+    .sec-label {
+      font-size:10px; font-weight:700; text-transform:uppercase;
+      letter-spacing:0.1em; color:var(--muted); margin-bottom:10px;
+    }
+    .field { margin-bottom:10px; }
+    .field:last-child { margin-bottom:0; }
+    .field > label { display:block; font-size:11px; color:var(--muted); margin-bottom:5px; }
+
+    input[type="text"], textarea, select {
+      background:var(--surface2); border:1px solid var(--border);
+      color:var(--text); border-radius:6px; padding:7px 10px;
+      font-size:13px; width:100%; outline:none; transition:border-color 0.15s;
+    }
+    input[type="text"]:focus, textarea:focus, select:focus { border-color:var(--accent); }
+    textarea { resize:none; height:76px; }
+    select option { background:#1e1e1e; }
+
+    /* Cards */
+    .card-row { display:grid; gap:6px; }
+    .card-row-3 { grid-template-columns:repeat(3,1fr); }
+    .card-row-2 { grid-template-columns:repeat(2,1fr); }
+    .card {
+      background:var(--surface2); border:2px solid var(--border);
+      border-radius:8px; padding:10px 6px; cursor:pointer;
+      text-align:center; font-size:11px; color:var(--muted);
+      transition:all 0.15s; user-select:none; line-height:1.4;
+    }
+    .card:hover { border-color:#444; color:var(--text); }
+    .card.on { border-color:var(--accent); background:var(--accent-bg); color:var(--text); }
+    .card .ico { font-size:17px; display:block; margin-bottom:4px; }
+
+    /* Formato cards */
+    .card-fmt { padding:10px 8px; }
+    .card-fmt .ratio {
+      font-size:22px; font-weight:700; color:var(--muted);
+      display:block; margin-bottom:2px; letter-spacing:-0.03em;
+    }
+    .card-fmt.on .ratio { color:var(--accent); }
+    .card-fmt .dims { font-size:10px; color:var(--muted); }
+
+    /* Position grid */
+    .pos-wrap { display:flex; align-items:center; gap:16px; }
+    .pos-grid {
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:4px; width:90px; flex-shrink:0;
+    }
+    .pos-cell {
+      aspect-ratio:1; border:1px solid var(--border); border-radius:5px;
+      cursor:pointer; display:flex; align-items:center; justify-content:center;
+      transition:all 0.15s; background:var(--surface2);
+    }
+    .pos-cell:hover { border-color:#555; }
+    .pos-cell.on { border-color:var(--accent); background:var(--accent-bg); }
+    .pos-cell::after {
+      content:''; width:5px; height:5px; border-radius:50%;
+      background:var(--muted); transition:background 0.15s;
+    }
+    .pos-cell.on::after { background:var(--accent); }
+    .pos-label { font-size:12px; color:var(--muted); line-height:1.5; }
+
+    /* BG tabs */
+    .bg-tabs { display:flex; gap:4px; margin-bottom:12px; }
+    .bg-tab {
+      flex:1; padding:7px 6px; border-radius:6px; border:1px solid var(--border);
+      background:var(--surface2); color:var(--muted); font-size:11px;
+      cursor:pointer; text-align:center; transition:all 0.15s;
+    }
+    .bg-tab:hover { color:var(--text); }
+    .bg-tab.on { border-color:var(--accent); background:var(--accent-bg); color:var(--text); }
+
+    /* Colors */
+    .color-row { display:grid; gap:8px; }
+    .color-row-2 { grid-template-columns:1fr 1fr; }
+    .color-row-3 { grid-template-columns:1fr 1fr 1fr; }
+    .color-f label { font-size:11px; color:var(--muted); display:block; margin-bottom:4px; }
+    input[type="color"] {
+      width:100%; height:34px; border:1px solid var(--border);
+      border-radius:6px; background:var(--surface2); cursor:pointer; padding:3px 4px;
+    }
+
+    /* Range */
+    .range-row { display:flex; align-items:center; gap:8px; }
+    input[type="range"] { flex:1; accent-color:var(--accent); }
+    .rv { font-size:11px; color:var(--muted); min-width:36px; text-align:right; }
+
+    /* Preview */
+    .preview {
+      background:#050505; display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      gap:14px; padding:32px; overflow:hidden;
+    }
+    .preview-frame {
+      position:relative; flex-shrink:0; border-radius:6px; overflow:hidden;
+      box-shadow:0 0 0 1px #222, 0 24px 64px rgba(0,0,0,0.7);
+    }
+    #frame {
+      position:absolute; top:0; left:0;
+      border:none; transform-origin:top left;
+    }
+    .preview-info { font-size:11px; color:var(--muted); }
+
+    /* Export modal */
+    .modal-overlay {
+      position:fixed; inset:0; background:rgba(0,0,0,0.75);
+      display:flex; align-items:center; justify-content:center;
+      z-index:999; backdrop-filter:blur(4px);
+    }
+    .modal-card {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:14px; padding:32px 36px; width:400px;
+      display:flex; flex-direction:column; gap:16px;
+    }
+    .modal-title  { font-size:16px; font-weight:700; }
+    .modal-step   { font-size:13px; color:var(--muted); }
+    .modal-bar    { height:6px; background:var(--border); border-radius:99px; overflow:hidden; }
+    .modal-fill   { height:100%; background:var(--accent); border-radius:99px; width:0%; transition:width 0.3s ease; }
+    .modal-detail { font-size:12px; color:var(--muted); min-height:16px; }
+    .modal-cancel {
+      align-self:flex-end; background:transparent; border:1px solid var(--border);
+      color:var(--muted); border-radius:6px; padding:6px 14px;
+      font-size:12px; cursor:pointer; transition:all 0.15s;
+    }
+    .modal-cancel:hover { border-color:#555; color:var(--text); }
+    .modal-error  { color:#f87171; font-size:13px; }
+
+    .hidden { display:none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">motion<em>.</em>templates</div>
+  <div class="sep"></div>
+  <div class="badge" id="badgeTpl">Título</div>
+  <div class="badge" id="badgeRes">1920 × 1080</div>
+  <div class="spacer"></div>
+  <button class="btn btn-ghost" onclick="replayPreview()">▶ Replay</button>
+  <button class="btn btn-ghost" onclick="exportHTML()">⬇ HTML</button>
+  <button class="btn btn-mp4" id="btnMP4" onclick="exportMP4()" title="Inicie o servidor: npm start">⬇ MP4</button>
+</header>
+
+<div class="main">
+<aside>
+
+  <!-- FORMATO -->
+  <div class="sec">
+    <div class="sec-label">Formato</div>
+    <div class="card-row card-row-2">
+      <div class="card card-fmt on" id="fmt-169" onclick="setFormat('16:9')">
+        <span class="ratio">16:9</span>
+        <span class="dims">1920 × 1080</span>
+      </div>
+      <div class="card card-fmt" id="fmt-916" onclick="setFormat('9:16')">
+        <span class="ratio">9:16</span>
+        <span class="dims">1080 × 1920</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEMPLATE -->
+  <div class="sec">
+    <div class="sec-label">Template</div>
+    <div class="card-row card-row-3">
+      <div class="card on" id="tpl-titulo"    onclick="setTpl('titulo')">   <span class="ico">T</span>Título</div>
+      <div class="card"    id="tpl-topicos"   onclick="setTpl('topicos')">  <span class="ico">≡</span>Tópicos</div>
+      <div class="card"    id="tpl-paragrafo" onclick="setTpl('paragrafo')"><span class="ico">¶</span>Título+Texto</div>
+    </div>
+  </div>
+
+  <!-- POSIÇÃO -->
+  <div class="sec">
+    <div class="sec-label">Posição</div>
+    <div class="pos-wrap">
+      <div class="pos-grid" id="posGrid"></div>
+      <div class="pos-label" id="posLabel">Centro<br>central</div>
+    </div>
+  </div>
+
+  <!-- ANIMAÇÃO -->
+  <div class="sec">
+    <div class="sec-label">Estilo de animação</div>
+    <div class="card-row card-row-2">
+      <div class="card on" id="an-fade-up" onclick="setAnim('fade-up')"><span class="ico">⬆</span>Fade Up</div>
+      <div class="card"    id="an-reveal"  onclick="setAnim('reveal')"> <span class="ico">▶</span>Reveal</div>
+      <div class="card"    id="an-split"   onclick="setAnim('split')">  <span class="ico">↕</span>Split</div>
+      <div class="card"    id="an-zoom"    onclick="setAnim('zoom')">   <span class="ico">⊕</span>Zoom</div>
+    </div>
+  </div>
+
+  <!-- CONTEÚDO: Título -->
+  <div class="sec" id="cnt-titulo">
+    <div class="sec-label">Conteúdo</div>
+    <div class="field"><label>Título</label>
+      <input type="text" id="ct-title" value="Nome do Evento" oninput="updatePreview()"></div>
+    <div class="field"><label>Subtítulo</label>
+      <input type="text" id="ct-sub" value="Data · Local" oninput="updatePreview()"></div>
+  </div>
+
+  <!-- CONTEÚDO: Tópicos -->
+  <div class="sec hidden" id="cnt-topicos">
+    <div class="sec-label">Conteúdo</div>
+    <div class="field"><label>Título da seção</label>
+      <input type="text" id="to-title" value="Pauta da Reunião" oninput="updatePreview()"></div>
+    <div class="field"><label>Tópico 1</label>
+      <input type="text" id="to-1" value="Apresentação dos participantes" oninput="updatePreview()"></div>
+    <div class="field"><label>Tópico 2</label>
+      <input type="text" id="to-2" value="Revisão dos resultados" oninput="updatePreview()"></div>
+    <div class="field"><label>Tópico 3</label>
+      <input type="text" id="to-3" value="Próximos passos" oninput="updatePreview()"></div>
+    <div class="field"><label>Tópico 4</label>
+      <input type="text" id="to-4" value="" oninput="updatePreview()"></div>
+    <div class="field"><label>Tópico 5</label>
+      <input type="text" id="to-5" value="" oninput="updatePreview()"></div>
+  </div>
+
+  <!-- CONTEÚDO: Parágrafo -->
+  <div class="sec hidden" id="cnt-paragrafo">
+    <div class="sec-label">Conteúdo</div>
+    <div class="field"><label>Título</label>
+      <input type="text" id="pa-title" value="Sobre o Evento" oninput="updatePreview()"></div>
+    <div class="field"><label>Parágrafo</label>
+      <textarea id="pa-para" oninput="updatePreview()">Um espaço de encontro, aprendizado e conexão entre profissionais e entusiastas da área criativa.</textarea></div>
+  </div>
+
+  <!-- BACKGROUND -->
+  <div class="sec">
+    <div class="sec-label">Background</div>
+    <div class="bg-tabs">
+      <div class="bg-tab on" id="bgt-solid"    onclick="setBg('solid')">Sólido</div>
+      <div class="bg-tab"    id="bgt-gradient"  onclick="setBg('gradient')">Gradiente</div>
+      <div class="bg-tab"    id="bgt-animated"  onclick="setBg('animated')">Animado</div>
+    </div>
+    <div class="card-row card-row-2" style="margin-bottom:12px">
+      <div class="card" id="bgt-orbs"     onclick="setBg('orbs')"    ><span class="ico">○</span>Orbs</div>
+      <div class="card" id="bgt-mesh"     onclick="setBg('mesh')"    ><span class="ico">⊞</span>Malha</div>
+      <div class="card" id="bgt-stripes"  onclick="setBg('stripes')" ><span class="ico">≡</span>Listras</div>
+      <div class="card" id="bgt-vignette" onclick="setBg('vignette')"><span class="ico">◎</span>Vinheta</div>
+    </div>
+
+    <div id="bgc-solid">
+      <div class="color-row color-row-2" style="margin-bottom:8px">
+        <div class="color-f"><label>Cor do fundo</label>
+          <input type="color" id="bg-c" value="#0d0d0d" oninput="updatePreview()"></div>
+      </div>
+      <div class="field"><label>Velocidade do brilho</label>
+        <div class="range-row">
+          <input type="range" id="solid-speed" min="4" max="20" value="10"
+            oninput="onR('solid-speed','solid-speed-v','s')">
+          <span class="rv" id="solid-speed-v">10s</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="bgc-gradient" class="hidden">
+      <div class="color-row color-row-2" style="margin-bottom:8px">
+        <div class="color-f"><label>Cor 1</label>
+          <input type="color" id="bg-g1" value="#0d0d2e" oninput="updatePreview()"></div>
+        <div class="color-f"><label>Cor 2</label>
+          <input type="color" id="bg-g2" value="#2d0040" oninput="updatePreview()"></div>
+      </div>
+      <div class="field"><label>Ângulo inicial</label>
+        <div class="range-row">
+          <input type="range" id="bg-angle" min="0" max="360" value="135"
+            oninput="onR('bg-angle','bg-angle-v','°')">
+          <span class="rv" id="bg-angle-v">135°</span>
+        </div>
+      </div>
+      <div class="field"><label>Velocidade de rotação</label>
+        <div class="range-row">
+          <input type="range" id="bg-gspeed" min="8" max="60" value="20"
+            oninput="onR('bg-gspeed','bg-gspeed-v','s')">
+          <span class="rv" id="bg-gspeed-v">20s</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="bgc-animated" class="hidden">
+      <div class="color-row color-row-3" style="margin-bottom:8px">
+        <div class="color-f"><label>Cor 1</label>
+          <input type="color" id="bg-a1" value="#0d0d2e" oninput="updatePreview()"></div>
+        <div class="color-f"><label>Cor 2</label>
+          <input type="color" id="bg-a2" value="#3b0764" oninput="updatePreview()"></div>
+        <div class="color-f"><label>Cor 3</label>
+          <input type="color" id="bg-a3" value="#0d2e3a" oninput="updatePreview()"></div>
+      </div>
+      <div class="field"><label>Velocidade do loop</label>
+        <div class="range-row">
+          <input type="range" id="bg-speed" min="4" max="30" value="12"
+            oninput="onR('bg-speed','bg-speed-v','s')">
+          <span class="rv" id="bg-speed-v">12s</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="bgc-orbs" class="hidden">
+      <div class="color-row color-row-2" style="margin-bottom:8px">
+        <div class="color-f"><label>Cor base</label>
+          <input type="color" id="orb-base" value="#050510" oninput="updatePreview()"></div>
+      </div>
+      <div class="color-row color-row-3" style="margin-bottom:8px">
+        <div class="color-f"><label>Orb 1</label>
+          <input type="color" id="orb-c1" value="#3b0764" oninput="updatePreview()"></div>
+        <div class="color-f"><label>Orb 2</label>
+          <input type="color" id="orb-c2" value="#0d2e6e" oninput="updatePreview()"></div>
+        <div class="color-f"><label>Orb 3</label>
+          <input type="color" id="orb-c3" value="#0a4a3a" oninput="updatePreview()"></div>
+      </div>
+      <div class="field"><label>Velocidade</label>
+        <div class="range-row">
+          <input type="range" id="orb-speed" min="5" max="40" value="18"
+            oninput="onR('orb-speed','orb-speed-v','s')">
+          <span class="rv" id="orb-speed-v">18s</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="bgc-mesh" class="hidden">
+      <div class="color-row color-row-2" style="margin-bottom:8px">
+        <div class="color-f"><label>Cor base</label>
+          <input type="color" id="mesh-base" value="#030312" oninput="updatePreview()"></div>
+      </div>
+      <div class="color-row color-row-3" style="margin-bottom:8px">
+        <div class="color-f"><label>Cor 1</label>
+          <input type="color" id="mesh-c1" value="#6366f1" oninput="updatePreview()"></div>
+        <div class="color-f"><label>Cor 2</label>
+          <input type="color" id="mesh-c2" value="#ec4899" oninput="updatePreview()"></div>
+        <div class="color-f"><label>Cor 3</label>
+          <input type="color" id="mesh-c3" value="#14b8a6" oninput="updatePreview()"></div>
+      </div>
+      <div class="field"><label>Velocidade</label>
+        <div class="range-row">
+          <input type="range" id="mesh-speed" min="5" max="40" value="20"
+            oninput="onR('mesh-speed','mesh-speed-v','s')">
+          <span class="rv" id="mesh-speed-v">20s</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="bgc-stripes" class="hidden">
+      <div class="color-row color-row-2" style="margin-bottom:8px">
+        <div class="color-f"><label>Fundo</label>
+          <input type="color" id="str-base" value="#0a0a0a" oninput="updatePreview()"></div>
+        <div class="color-f"><label>Linha</label>
+          <input type="color" id="str-color" value="#ffffff" oninput="updatePreview()"></div>
+      </div>
+      <div class="field"><label>Opacidade</label>
+        <div class="range-row">
+          <input type="range" id="str-op" min="0.02" max="0.3" step="0.01" value="0.08"
+            oninput="onR('str-op','str-op-v','')">
+          <span class="rv" id="str-op-v">0.08</span>
+        </div>
+      </div>
+      <div class="field"><label>Espaço (px)</label>
+        <div class="range-row">
+          <input type="range" id="str-gap" min="10" max="80" step="2" value="30"
+            oninput="onR('str-gap','str-gap-v','px')">
+          <span class="rv" id="str-gap-v">30px</span>
+        </div>
+      </div>
+      <div class="field"><label>Largura da linha (px)</label>
+        <div class="range-row">
+          <input type="range" id="str-w" min="1" max="20" step="1" value="4"
+            oninput="onR('str-w','str-w-v','px')">
+          <span class="rv" id="str-w-v">4px</span>
+        </div>
+      </div>
+      <div class="field"><label>Velocidade</label>
+        <div class="range-row">
+          <input type="range" id="str-speed" min="2" max="30" step="1" value="10"
+            oninput="onR('str-speed','str-speed-v','s')">
+          <span class="rv" id="str-speed-v">10s</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="bgc-vignette" class="hidden">
+      <div class="color-row color-row-2" style="margin-bottom:8px">
+        <div class="color-f"><label>Cor 1</label>
+          <input type="color" id="vig-c1" value="#0d1b4e" oninput="updatePreview()"></div>
+        <div class="color-f"><label>Cor 2</label>
+          <input type="color" id="vig-c2" value="#1a0538" oninput="updatePreview()"></div>
+      </div>
+      <div class="field"><label>Ângulo</label>
+        <div class="range-row">
+          <input type="range" id="vig-angle" min="0" max="360" value="135"
+            oninput="onR('vig-angle','vig-angle-v','°')">
+          <span class="rv" id="vig-angle-v">135°</span>
+        </div>
+      </div>
+      <div class="color-row color-row-2" style="margin-bottom:8px">
+        <div class="color-f"><label>Cor da borda</label>
+          <input type="color" id="vig-dark" value="#000000" oninput="updatePreview()"></div>
+      </div>
+      <div class="field"><label>Intensidade</label>
+        <div class="range-row">
+          <input type="range" id="vig-op" min="0.3" max="1" step="0.05" value="0.7"
+            oninput="onR('vig-op','vig-op-v','')">
+          <span class="rv" id="vig-op-v">0.7</span>
+        </div>
+      </div>
+      <div class="field"><label>Velocidade do pulso</label>
+        <div class="range-row">
+          <input type="range" id="vig-speed" min="2" max="15" step="0.5" value="6"
+            oninput="onR('vig-speed','vig-speed-v','s')">
+          <span class="rv" id="vig-speed-v">6s</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPOGRAFIA -->
+  <div class="sec">
+    <div class="sec-label">Tipografia</div>
+    <div class="field"><label>Fonte</label>
+      <select id="font" onchange="updatePreview()">
+        <option value="'Inter', sans-serif">Inter</option>
+        <option value="'Montserrat', sans-serif">Montserrat</option>
+        <option value="'Oswald', sans-serif">Oswald</option>
+        <option value="'Raleway', sans-serif">Raleway</option>
+        <option value="'Playfair Display', serif">Playfair Display</option>
+        <option value="Georgia, serif">Georgia</option>
+      </select></div>
+    <div class="field"><label>Tamanho do título (px)</label>
+      <div class="range-row">
+        <input type="range" id="title-sz" min="40" max="180" value="100"
+          oninput="onR('title-sz','title-sz-v','px')">
+        <span class="rv" id="title-sz-v">100px</span>
+      </div></div>
+    <div class="field"><label>Tamanho do texto secundário (px)</label>
+      <div class="range-row">
+        <input type="range" id="body-sz" min="18" max="72" value="36"
+          oninput="onR('body-sz','body-sz-v','px')">
+        <span class="rv" id="body-sz-v">36px</span>
+      </div></div>
+  </div>
+
+  <!-- CORES DO TEXTO -->
+  <div class="sec">
+    <div class="sec-label">Cores do texto</div>
+    <div class="color-row color-row-3">
+      <div class="color-f"><label>Título</label>
+        <input type="color" id="tc-title"  value="#ffffff" oninput="updatePreview()"></div>
+      <div class="color-f"><label>Corpo / Tópicos</label>
+        <input type="color" id="tc-body"   value="#cccccc" oninput="updatePreview()"></div>
+      <div class="color-f"><label>Destaque</label>
+        <input type="color" id="tc-accent" value="#6366f1" oninput="updatePreview()"></div>
+    </div>
+  </div>
+
+  <!-- TIMING -->
+  <div class="sec">
+    <div class="sec-label">Timing</div>
+    <div class="field"><label>Duração da animação</label>
+      <div class="range-row">
+        <input type="range" id="dur" min="0.2" max="2" step="0.1" value="0.7"
+          oninput="onR('dur','dur-v','s')">
+        <span class="rv" id="dur-v">0.7s</span>
+      </div></div>
+    <div class="field"><label>Delay entre elementos</label>
+      <div class="range-row">
+        <input type="range" id="stagger" min="0.05" max="1.2" step="0.05" value="0.25"
+          oninput="onR('stagger','stagger-v','s')">
+        <span class="rv" id="stagger-v">0.25s</span>
+      </div></div>
+    <div class="field"><label>Duração do vídeo (export)</label>
+      <div class="range-row">
+        <input type="range" id="vid-dur" min="2" max="30" step="1" value="5"
+          oninput="onR('vid-dur','vid-dur-v','s')">
+        <span class="rv" id="vid-dur-v">5s</span>
+      </div></div>
+  </div>
+
+</aside>
+
+<div class="preview" id="previewArea">
+  <div class="preview-frame" id="previewWrap">
+    <iframe id="frame" src="about:blank"></iframe>
+  </div>
+  <div class="preview-info" id="previewInfo">1920 × 1080 · 16:9 · Escala real no export</div>
+</div>
+</div>
+
+<!-- Export Modal -->
+<div class="modal-overlay hidden" id="exportModal">
+  <div class="modal-card">
+    <div class="modal-title">Exportando MP4</div>
+    <div class="modal-step"   id="modalStep">Iniciando...</div>
+    <div class="modal-bar"><div class="modal-fill" id="modalFill"></div></div>
+    <div class="modal-detail" id="modalDetail"></div>
+    <button class="modal-cancel" onclick="hideModal()">Cancelar</button>
+  </div>
+</div>
+
+<script>
+/* ── Estado global ──────────────────────────────── */
+const S = {
+  tpl: 'titulo', anim: 'fade-up', bg: 'solid',
+  v: 'middle', h: 'center',
+  format: '16:9',
+};
+
+/* ── Dimensões por formato ──────────────────────── */
+function dims() {
+  return S.format === '9:16' ? { w: 1080, h: 1920 } : { w: 1920, h: 1080 };
+}
+
+/* ── Position grid ──────────────────────────────── */
+const POS = [
+  ['top','left'],['top','center'],['top','right'],
+  ['middle','left'],['middle','center'],['middle','right'],
+  ['bottom','left'],['bottom','center'],['bottom','right'],
+];
+const POS_LABEL = {
+  top:    { left:'Topo\nesquerda',   center:'Topo\ncentral',   right:'Topo\ndireita'   },
+  middle: { left:'Centro\nesquerda', center:'Centro\ncentral', right:'Centro\ndireita' },
+  bottom: { left:'Base\nesquerda',   center:'Base\ncentral',   right:'Base\ndireita'   },
+};
+
+function buildPosGrid() {
+  const g = document.getElementById('posGrid');
+  POS.forEach(([v, h]) => {
+    const c = document.createElement('div');
+    c.className = 'pos-cell' + (v === 'middle' && h === 'center' ? ' on' : '');
+    c.dataset.v = v; c.dataset.h = h;
+    c.onclick = () => setPos(v, h);
+    g.appendChild(c);
+  });
+}
+
+function setPos(v, h) {
+  S.v = v; S.h = h;
+  document.querySelectorAll('.pos-cell').forEach(el =>
+    el.classList.toggle('on', el.dataset.v === v && el.dataset.h === h));
+  document.getElementById('posLabel').textContent = POS_LABEL[v][h];
+  updatePreview();
+}
+
+/* ── Switchers ──────────────────────────────────── */
+function setFormat(f) {
+  S.format = f;
+  document.getElementById('fmt-169').classList.toggle('on', f === '16:9');
+  document.getElementById('fmt-916').classList.toggle('on', f === '9:16');
+  const { w, h } = dims();
+  document.getElementById('badgeRes').textContent = `${w} × ${h}`;
+  const ratio = f === '9:16' ? '9:16' : '16:9';
+  document.getElementById('previewInfo').textContent = `${w} × ${h} · ${ratio} · Escala real no export`;
+  updatePreview();
+}
+
+function setTpl(t) {
+  S.tpl = t;
+  ['titulo','topicos','paragrafo'].forEach(id => {
+    document.getElementById('tpl-' + id).classList.toggle('on', id === t);
+    document.getElementById('cnt-' + id).classList.toggle('hidden', id !== t);
+  });
+  document.getElementById('badgeTpl').textContent =
+    t === 'titulo' ? 'Título' : t === 'topicos' ? 'Tópicos' : 'Título + Texto';
+  updatePreview();
+}
+
+function setAnim(a) {
+  S.anim = a;
+  ['fade-up','reveal','split','zoom'].forEach(id =>
+    document.getElementById('an-' + id).classList.toggle('on', id === a));
+  updatePreview();
+}
+
+function setBg(b) {
+  S.bg = b;
+  ['solid','gradient','animated','orbs','mesh','stripes','vignette'].forEach(id => {
+    document.getElementById('bgt-' + id).classList.toggle('on', id === b);
+    document.getElementById('bgc-' + id).classList.toggle('hidden', id !== b);
+  });
+  updatePreview();
+}
+
+function onR(inp, lbl, sfx) {
+  document.getElementById(lbl).textContent = document.getElementById(inp).value + sfx;
+  updatePreview();
+}
+
+/* ── Config ─────────────────────────────────────── */
+function V(id) { return (document.getElementById(id) || {}).value ?? ''; }
+function F(id) { return parseFloat(V(id)); }
+
+function cfg() {
+  const { w, h } = dims();
+  return {
+    format: S.format, w, h,
+    tpl: S.tpl, anim: S.anim, bg: S.bg, posV: S.v, posH: S.h,
+    font: V('font'), titleSz: F('title-sz'), bodySz: F('body-sz'),
+    titleColor: V('tc-title'), bodyColor: V('tc-body'), accentColor: V('tc-accent'),
+    dur: F('dur'), stagger: F('stagger'),
+    bgC: V('bg-c'), solidSpeed: F('solid-speed'),
+    bgG1: V('bg-g1'), bgG2: V('bg-g2'), bgAngle: F('bg-angle'), bgGSpeed: F('bg-gspeed'),
+    bgA1: V('bg-a1'), bgA2: V('bg-a2'), bgA3: V('bg-a3'), bgSpeed: F('bg-speed'),
+    orbBase: V('orb-base'), orbC1: V('orb-c1'), orbC2: V('orb-c2'), orbC3: V('orb-c3'), orbSpeed: F('orb-speed'),
+    meshBase: V('mesh-base'), meshC1: V('mesh-c1'), meshC2: V('mesh-c2'), meshC3: V('mesh-c3'), meshSpeed: F('mesh-speed'),
+    strBase: V('str-base'), strColor: V('str-color'), strOp: V('str-op'), strGap: F('str-gap'), strW: F('str-w'), strSpeed: F('str-speed'),
+    vigC1: V('vig-c1'), vigC2: V('vig-c2'), vigAngle: F('vig-angle'), vigDark: V('vig-dark'), vigOp: V('vig-op'), vigSpeed: F('vig-speed'),
+    ctTitle: V('ct-title'), ctSub: V('ct-sub'),
+    toTitle: V('to-title'),
+    topics: ['to-1','to-2','to-3','to-4','to-5'].map(V).filter(Boolean),
+    paTitle: V('pa-title'), paPara: V('pa-para'),
+  };
+}
+
+/* ── Background data ────────────────────────────── */
+function getBgData(c) {
+  if (c.bg === 'solid') {
+    const sp = c.solidSpeed;
+    return {
+      bodyCSS: `background:${c.bgC};`,
+      layerHTML: `<div class="bg-w"></div>`,
+      animCSS: `
+.bg-w{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.bg-w::before,.bg-w::after{content:'';position:absolute;border-radius:50%;filter:blur(90px);}
+.bg-w::before{width:55%;aspect-ratio:1;background:rgba(255,255,255,0.07);top:5%;left:10%;animation:sp1 ${sp}s ease-in-out infinite;}
+.bg-w::after{width:45%;aspect-ratio:1;background:rgba(255,255,255,0.05);bottom:10%;right:5%;animation:sp2 ${(sp*1.3).toFixed(1)}s ease-in-out infinite;}
+.scene{position:relative;z-index:1;}
+@keyframes sp1{0%,100%{transform:translate(0,0) scale(1);opacity:0.5;}50%{transform:translate(25%,20%) scale(1.2);opacity:1;}}
+@keyframes sp2{0%,100%{transform:translate(0,0) scale(1);opacity:0.4;}50%{transform:translate(-20%,-25%) scale(1.15);opacity:0.9;}}`
+    };
+  }
+
+  if (c.bg === 'gradient') {
+    const sp = c.bgGSpeed;
+    return {
+      bodyCSS: `background:${c.bgG1};`,
+      layerHTML: `<div class="bg-w"></div>`,
+      animCSS: `
+.bg-w{position:fixed;width:300%;height:300%;top:-100%;left:-100%;z-index:0;pointer-events:none;
+  background:linear-gradient(${c.bgAngle}deg,${c.bgG1},${c.bgG2});
+  animation:gradRot ${sp}s linear infinite;}
+.scene{position:relative;z-index:1;}
+@keyframes gradRot{to{transform:rotate(360deg);}}`
+    };
+  }
+
+  if (c.bg === 'animated')
+    return {
+      bodyCSS: `background:linear-gradient(-45deg,${c.bgA1},${c.bgA2},${c.bgA3},${c.bgA1});background-size:400% 400%;animation:bgShift ${c.bgSpeed}s ease infinite;`,
+      layerHTML: '',
+      animCSS: '@keyframes bgShift{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}'
+    };
+
+  if (c.bg === 'orbs') {
+    const sp = c.orbSpeed;
+    return {
+      bodyCSS: `background:${c.orbBase};`,
+      layerHTML: `<div class="bg-w"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>`,
+      animCSS: `
+.bg-w{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
+.scene{position:relative;z-index:1;}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:0.75;}
+.o1{width:70%;aspect-ratio:1;background:${c.orbC1};top:-15%;left:-15%;animation:of1 ${sp}s ease-in-out infinite;}
+.o2{width:65%;aspect-ratio:1;background:${c.orbC2};bottom:-20%;right:-10%;animation:of2 ${(sp*1.2).toFixed(1)}s ease-in-out infinite;}
+.o3{width:55%;aspect-ratio:1;background:${c.orbC3};top:30%;left:40%;animation:of3 ${(sp*0.9).toFixed(1)}s ease-in-out infinite;}
+@keyframes of1{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(8%,12%) scale(1.08);}}
+@keyframes of2{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-10%,-8%) scale(1.05);}}
+@keyframes of3{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(-8%,6%) scale(0.95);}66%{transform:translate(10%,-10%) scale(1.1);}}`
+    };
+  }
+
+  if (c.bg === 'mesh') {
+    const sp = c.meshSpeed;
+    return {
+      bodyCSS: `background:${c.meshBase};`,
+      layerHTML: `<div class="bg-w"><div class="mb mb1"></div><div class="mb mb2"></div><div class="mb mb3"></div><div class="mb mb4"></div><div class="mb mb5"></div><div class="mb mb6"></div></div>`,
+      animCSS: `
+.bg-w{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
+.scene{position:relative;z-index:1;}
+.mb{position:absolute;border-radius:50%;filter:blur(70px);opacity:0.6;}
+.mb1{width:45%;aspect-ratio:1;background:${c.meshC1};top:-10%;left:10%;animation:mb1 ${sp}s ease-in-out infinite;}
+.mb2{width:40%;aspect-ratio:1;background:${c.meshC2};top:20%;right:5%;animation:mb2 ${(sp*1.1).toFixed(1)}s ease-in-out infinite;}
+.mb3{width:35%;aspect-ratio:1;background:${c.meshC3};bottom:5%;left:20%;animation:mb3 ${(sp*0.85).toFixed(1)}s ease-in-out infinite;}
+.mb4{width:38%;aspect-ratio:1;background:${c.meshC1};bottom:-5%;right:25%;animation:mb4 ${(sp*1.2).toFixed(1)}s ease-in-out infinite;}
+.mb5{width:30%;aspect-ratio:1;background:${c.meshC2};top:40%;left:35%;animation:mb5 ${(sp*0.75).toFixed(1)}s ease-in-out infinite;}
+.mb6{width:32%;aspect-ratio:1;background:${c.meshC3};top:5%;right:30%;animation:mb6 ${(sp*1.3).toFixed(1)}s ease-in-out infinite;}
+@keyframes mb1{0%,100%{transform:translate(0,0);}50%{transform:translate(12%,15%);}}
+@keyframes mb2{0%,100%{transform:translate(0,0);}50%{transform:translate(-15%,10%);}}
+@keyframes mb3{0%,100%{transform:translate(0,0);}50%{transform:translate(10%,-12%);}}
+@keyframes mb4{0%,100%{transform:translate(0,0);}50%{transform:translate(-8%,-14%);}}
+@keyframes mb5{0%,100%{transform:translate(0,0);}33%{transform:translate(14%,-8%);}66%{transform:translate(-10%,12%);}}
+@keyframes mb6{0%,100%{transform:translate(0,0);}50%{transform:translate(-12%,15%);}}`
+    };
+  }
+
+  if (c.bg === 'stripes') {
+    const period = c.strGap + c.strW;
+    const stride = +(period * Math.SQRT2).toFixed(2);
+    return {
+      bodyCSS: `background:${c.strBase};`,
+      layerHTML: `<div class="bg-w"></div>`,
+      animCSS: `
+.bg-w{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:repeating-linear-gradient(45deg,transparent 0px,transparent ${c.strGap}px,${c.strColor} ${c.strGap}px,${c.strColor} ${period}px);
+  opacity:${c.strOp};animation:strMv ${c.strSpeed}s linear infinite;}
+.scene{position:relative;z-index:1;}
+@keyframes strMv{from{background-position:0 0;}to{background-position:${stride}px ${stride}px;}}`
+    };
+  }
+
+  if (c.bg === 'vignette') {
+    const vigOpLow = (parseFloat(c.vigOp) * 0.45).toFixed(2);
+    const sp = c.vigSpeed;
+    return {
+      bodyCSS: `background:linear-gradient(${c.vigAngle}deg,${c.vigC1},${c.vigC2});`,
+      layerHTML: `<div class="bg-w"></div>`,
+      animCSS: `
+.bg-w{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 85% 75% at 50% 50%,transparent 20%,${c.vigDark} 100%);
+  opacity:${c.vigOp};animation:vigPulse ${sp}s ease-in-out infinite;}
+.scene{position:relative;z-index:1;}
+@keyframes vigPulse{0%,100%{opacity:${c.vigOp};}50%{opacity:${vigOpLow};}}`
+    };
+  }
+
+  return { bodyCSS: 'background:#0d0d0d;', layerHTML: '', animCSS: '' };
+}
+
+/* ── Layout CSS ─────────────────────────────────── */
+function layoutCss(c) {
+  const is916 = c.format === '9:16';
+  const vPad  = is916 ? '160px' : '110px';
+  const hPad  = is916 ? '80px'  : '140px';
+  const hInner = is916 ? '40px' : '60px';
+
+  const ai = c.posV === 'top'    ? 'flex-start' : c.posV === 'bottom' ? 'flex-end' : 'center';
+  const jc = c.posH === 'left'   ? 'flex-start' : c.posH === 'right'  ? 'flex-end' : 'center';
+  const ta = c.posH === 'left'   ? 'left'        : c.posH === 'right'  ? 'right'    : 'center';
+  const pt = c.posV === 'top'    ? vPad  : '0';
+  const pb = c.posV === 'bottom' ? vPad  : '0';
+  const pl = c.posH === 'left'   ? hPad  : c.posH === 'right'  ? hInner : hInner;
+  const pr = c.posH === 'right'  ? hPad  : c.posH === 'left'   ? hInner : hInner;
+
+  return `.scene{display:flex;align-items:${ai};justify-content:${jc};
+    padding:${pt} ${pr} ${pb} ${pl};}
+  .content{text-align:${ta};}`;
+}
+
+/* ── Line margin ────────────────────────────────── */
+function lineMgn(h) {
+  if (h === 'center') return 'margin:0 auto 28px;';
+  if (h === 'right')  return 'margin:0 0 28px auto;';
+  return 'margin-bottom:28px;';
+}
+
+/* ── Animation CSS ──────────────────────────────── */
+function animCss(c) {
+  const d = c.dur, s = c.stagger;
+  const s0 = s.toFixed(2), s1 = (s * 1.5).toFixed(2), s2 = (s * 2.2).toFixed(2);
+  const lm  = lineMgn(c.posH);
+  const lineW = c.format === '9:16' ? '70px' : '90px';
+  const topicBase = `font-size:${c.bodySz}px;color:${c.bodyColor};
+    display:flex;align-items:center;gap:18px;margin-bottom:14px;`;
+  const dot = `.topic-dot{width:9px;height:9px;border-radius:50%;
+    background:${c.accentColor};flex-shrink:0;margin-top:2px;}`;
+
+  if (c.anim === 'fade-up') return `
+    .el-line{width:0;height:5px;background:${c.accentColor};${lm}
+      animation:lineGrow ${d}s cubic-bezier(.4,0,.2,1) ${s0}s forwards;}
+    .el-title{font-size:${c.titleSz}px;color:${c.titleColor};font-weight:700;line-height:1.1;
+      margin-bottom:16px;opacity:0;transform:translateY(40px);
+      animation:fadeUp ${d}s cubic-bezier(.4,0,.2,1) ${s1}s forwards;}
+    .el-body{font-size:${c.bodySz}px;color:${c.bodyColor};line-height:1.7;
+      opacity:0;transform:translateY(28px);
+      animation:fadeUp ${d}s cubic-bezier(.4,0,.2,1) ${s2}s forwards;}
+    .el-topic{${topicBase}opacity:0;transform:translateY(24px);}
+    ${dot}
+    @keyframes lineGrow{to{width:${lineW};}}
+    @keyframes fadeUp{to{opacity:1;transform:translateY(0);}}`;
+
+  if (c.anim === 'reveal') return `
+    .el-lw,.el-tw,.el-bw,.el-topw{overflow:hidden;}
+    .el-line{width:${lineW};height:5px;background:${c.accentColor};${lm}
+      transform:translateX(-120%);
+      animation:slideR ${d}s cubic-bezier(.4,0,.2,1) ${s0}s forwards;}
+    .el-title{font-size:${c.titleSz}px;color:${c.titleColor};font-weight:700;line-height:1.1;
+      margin-bottom:16px;transform:translateY(110%);
+      animation:revealU ${d}s cubic-bezier(.4,0,.2,1) ${s1}s forwards;}
+    .el-body{font-size:${c.bodySz}px;color:${c.bodyColor};line-height:1.7;
+      transform:translateY(110%);
+      animation:revealU ${d}s cubic-bezier(.4,0,.2,1) ${s2}s forwards;}
+    .el-topic{${topicBase}transform:translateY(110%);}
+    ${dot}
+    @keyframes slideR{to{transform:translateX(0);}}
+    @keyframes revealU{to{transform:translateY(0);}}`;
+
+  if (c.anim === 'split') return `
+    .el-line{width:${lineW};height:5px;background:${c.accentColor};${lm}
+      transform:scaleX(0);transform-origin:${c.posH === 'right' ? 'right' : 'left'};
+      animation:scaleX ${d}s cubic-bezier(.4,0,.2,1) ${s0}s forwards;}
+    .el-title{font-size:${c.titleSz}px;color:${c.titleColor};font-weight:700;line-height:1.1;
+      margin-bottom:16px;opacity:0;clip-path:inset(0 100% 0 0);
+      animation:clipR ${(d*1.4).toFixed(2)}s cubic-bezier(.4,0,.2,1) ${s1}s forwards;}
+    .el-body{font-size:${c.bodySz}px;color:${c.bodyColor};line-height:1.7;
+      opacity:0;clip-path:inset(0 100% 0 0);
+      animation:clipR ${(d*1.4).toFixed(2)}s cubic-bezier(.4,0,.2,1) ${s2}s forwards;}
+    .el-topic{${topicBase}opacity:0;clip-path:inset(0 100% 0 0);}
+    ${dot}
+    @keyframes scaleX{to{transform:scaleX(1);}}
+    @keyframes clipR{to{opacity:1;clip-path:inset(0 0% 0 0);}}`;
+
+  if (c.anim === 'zoom') return `
+    .el-line{width:${lineW};height:5px;background:${c.accentColor};${lm}
+      opacity:0;animation:fadeIn ${d}s ease ${s0}s forwards;}
+    .el-title{font-size:${c.titleSz}px;color:${c.titleColor};font-weight:700;line-height:1.1;
+      margin-bottom:16px;opacity:0;transform:scale(0.82);
+      animation:zoomIn ${d}s cubic-bezier(.34,1.46,.64,1) ${s1}s forwards;}
+    .el-body{font-size:${c.bodySz}px;color:${c.bodyColor};line-height:1.7;
+      opacity:0;transform:scale(0.88);
+      animation:zoomIn ${d}s cubic-bezier(.34,1.46,.64,1) ${s2}s forwards;}
+    .el-topic{${topicBase}opacity:0;transform:scale(0.88);}
+    ${dot}
+    @keyframes fadeIn{to{opacity:1;}}
+    @keyframes zoomIn{to{opacity:1;transform:scale(1);}}`;
+  return '';
+}
+
+/* ── Topic stagger delays ───────────────────────── */
+function topicDelays(c) {
+  const base = c.stagger * 2.5;
+  return c.topics.map((_, i) => {
+    const delay = (base + i * c.stagger).toFixed(2);
+    const d = c.dur.toFixed(2);
+    if (c.anim === 'fade-up')
+      return `.el-topic:nth-child(${i+1}){animation:fadeUp ${d}s cubic-bezier(.4,0,.2,1) ${delay}s forwards;}`;
+    if (c.anim === 'reveal')
+      return `.el-topw:nth-child(${i+1}) .el-topic{animation:revealU ${d}s cubic-bezier(.4,0,.2,1) ${delay}s forwards;}`;
+    if (c.anim === 'split')
+      return `.el-topic:nth-child(${i+1}){animation:clipR ${(c.dur*1.4).toFixed(2)}s cubic-bezier(.4,0,.2,1) ${delay}s forwards;}`;
+    if (c.anim === 'zoom')
+      return `.el-topic:nth-child(${i+1}){animation:zoomIn ${d}s cubic-bezier(.34,1.46,.64,1) ${delay}s forwards;}`;
+    return '';
+  }).join('\n');
+}
+
+/* ── Content HTML ───────────────────────────────── */
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function contentHtml(c) {
+  const rev = c.anim === 'reveal';
+
+  const line = rev
+    ? `<div class="el-lw"><div class="el-line"></div></div>`
+    : `<div class="el-line"></div>`;
+
+  function titleEl(t) {
+    return rev
+      ? `<div class="el-tw"><div class="el-title">${esc(t)}</div></div>`
+      : `<div class="el-title">${esc(t)}</div>`;
+  }
+  function bodyEl(t, extra = '') {
+    return rev
+      ? `<div class="el-bw"><div class="el-body"${extra}>${esc(t)}</div></div>`
+      : `<div class="el-body"${extra}>${esc(t)}</div>`;
+  }
+  function topicEl(t) {
+    const inner = `<div class="el-topic"><span class="topic-dot"></span>${esc(t)}</div>`;
+    return rev ? `<div class="el-topw">${inner}</div>` : inner;
+  }
+
+  if (c.tpl === 'titulo')
+    return line + titleEl(c.ctTitle) + (c.ctSub ? bodyEl(c.ctSub) : '');
+
+  if (c.tpl === 'topicos')
+    return line + titleEl(c.toTitle) +
+      `<div class="topics-wrap" style="margin-top:24px">${c.topics.map(topicEl).join('\n')}</div>`;
+
+  if (c.tpl === 'paragrafo')
+    return line + titleEl(c.paTitle) +
+      (c.paPara ? bodyEl(c.paPara, ' style="max-width:900px"') : '');
+
+  return '';
+}
+
+/* ── Google Font link ───────────────────────────── */
+function fontLink(font) {
+  const map = {
+    "'Inter', sans-serif":       'Inter:wght@400;700',
+    "'Montserrat', sans-serif":  'Montserrat:wght@400;700',
+    "'Oswald', sans-serif":      'Oswald:wght@400;700',
+    "'Raleway', sans-serif":     'Raleway:wght@400;700',
+    "'Playfair Display', serif": 'Playfair+Display:wght@400;700',
+  };
+  const k = map[font];
+  if (!k) return '';
+  return `<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=${k}&display=swap" rel="stylesheet">`;
+}
+
+/* ── Generate HTML ──────────────────────────────── */
+function generateHTML(c) {
+  const { bodyCSS, layerHTML, animCSS } = getBgData(c);
+  const topicD = (c.tpl === 'topicos' && c.topics.length) ? topicDelays(c) : '';
+  const titleText = esc(
+    c.tpl === 'titulo' ? c.ctTitle : c.tpl === 'topicos' ? c.toTitle : c.paTitle
+  );
+
+  return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=${c.w}">
+  <title>${titleText}</title>
+  ${fontLink(c.font)}
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html,body{width:${c.w}px;height:${c.h}px;overflow:hidden;font-family:${c.font};${bodyCSS}}
+    ${animCSS}
+    .scene{width:${c.w}px;height:${c.h}px;}
+    ${layoutCss(c)}
+    ${animCss(c)}
+    ${topicD}
+    .topics-wrap{display:flex;flex-direction:column;}
+  </style>
+</head>
+<body>
+  ${layerHTML}
+  <div class="scene">
+    <div class="content">
+      ${contentHtml(c)}
+    </div>
+  </div>
+</body>
+</html>`;
+}
+
+/* ── Preview (escala dinâmica) ──────────────────── */
+function updatePreview() {
+  const c = cfg();
+  const html = generateHTML(c);
+  const blob = new Blob([html], { type: 'text/html' });
+  const url  = URL.createObjectURL(blob);
+
+  const area  = document.getElementById('previewArea');
+  const wrap  = document.getElementById('previewWrap');
+  const frame = document.getElementById('frame');
+
+  const aw = area.offsetWidth  - 64;
+  const ah = area.offsetHeight - 80;
+  const scale = Math.min(aw / c.w, ah / c.h);
+
+  wrap.style.width  = Math.round(c.w * scale) + 'px';
+  wrap.style.height = Math.round(c.h * scale) + 'px';
+
+  frame.style.width  = c.w + 'px';
+  frame.style.height = c.h + 'px';
+  frame.style.transform = `scale(${scale})`;
+
+  frame.src = url;
+  setTimeout(() => URL.revokeObjectURL(url), 8000);
+}
+
+function replayPreview() { updatePreview(); }
+
+/* ── Export HTML ────────────────────────────────── */
+function exportHTML() {
+  const c = cfg();
+  const html = generateHTML(c);
+  const blob = new Blob([html], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  const raw  = c.tpl === 'titulo' ? c.ctTitle : c.tpl === 'topicos' ? c.toTitle : c.paTitle;
+  const slug = (raw || 'motion').replace(/[^a-z0-9]/gi, '-').toLowerCase().slice(0, 28);
+  const fmt  = c.format.replace(':', '');
+  a.download = `motion_${slug}_${c.tpl}_${c.anim}_${fmt}.html`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/* ── Export MP4 (via servidor local) ────────────── */
+let activeES = null;
+
+function showModal(step, pct = 0, detail = '') {
+  document.getElementById('modalStep').textContent   = step;
+  document.getElementById('modalFill').style.width   = pct + '%';
+  document.getElementById('modalDetail').textContent = detail;
+  document.getElementById('modalDetail').className   = 'modal-detail';
+  document.getElementById('exportModal').classList.remove('hidden');
+}
+function updateModal(step, pct, detail) {
+  document.getElementById('modalStep').textContent   = step;
+  document.getElementById('modalFill').style.width   = pct + '%';
+  document.getElementById('modalDetail').textContent = detail;
+}
+function hideModal() {
+  document.getElementById('exportModal').classList.add('hidden');
+  if (activeES) { activeES.close(); activeES = null; }
+}
+function showModalError(msg) {
+  document.getElementById('modalStep').textContent = 'Erro no export';
+  document.getElementById('modalFill').style.width = '0%';
+  const d = document.getElementById('modalDetail');
+  d.textContent = msg;
+  d.className   = 'modal-detail modal-error';
+}
+
+async function exportMP4() {
+  if (!document.body.classList.contains('server-mode')) return;
+
+  const c        = cfg();
+  const html     = generateHTML(c);
+  const duration = parseFloat(V('vid-dur')) || 5;
+  const raw      = c.tpl === 'titulo' ? c.ctTitle : c.tpl === 'topicos' ? c.toTitle : c.paTitle;
+  const slug     = (raw || 'motion').replace(/[^a-z0-9]/gi, '-').toLowerCase().slice(0, 28);
+  const fmt      = c.format.replace(':', '');
+  const filename = `motion_${slug}_${c.tpl}_${c.anim}_${fmt}.mp4`;
+
+  showModal('Iniciando...', 2, '');
+
+  try {
+    const startRes = await fetch('/export', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        html, duration, fps: 30, quality: 18, filename,
+        width: c.w, height: c.h,
+      }),
+    });
+    if (!startRes.ok) {
+      const err = await startRes.json().catch(() => ({}));
+      throw new Error(err.error || 'Erro ao iniciar o export');
+    }
+    const { jobId } = await startRes.json();
+
+    await new Promise((resolve, reject) => {
+      const es = new EventSource(`/progress/${jobId}`);
+      activeES = es;
+      es.onmessage = e => {
+        const ev = JSON.parse(e.data);
+        if (ev.type === 'loading') {
+          updateModal('Carregando página...', 5, '');
+        } else if (ev.type === 'capturing') {
+          updateModal('Capturando frames', 5 + ev.pct * 0.82, `${ev.frame} / ${ev.total} frames`);
+        } else if (ev.type === 'encoding') {
+          updateModal('Encodando MP4...', 92, '');
+        } else if (ev.type === 'done') {
+          es.close(); activeES = null;
+          updateModal('Concluído!', 100, '');
+          resolve(ev.jobId);
+        } else if (ev.type === 'error') {
+          es.close(); activeES = null;
+          reject(new Error(ev.msg));
+        }
+      };
+      es.onerror = () => {
+        es.close(); activeES = null;
+        reject(new Error('Conexão com o servidor perdida'));
+      };
+    }).then(id => {
+      const a = document.createElement('a');
+      a.href = `/download/${id}`;
+      a.download = filename;
+      a.click();
+      setTimeout(hideModal, 1500);
+    });
+
+  } catch (err) {
+    showModalError(err.message);
+  }
+}
+
+/* ── Init ───────────────────────────────────────── */
+buildPosGrid();
+window.addEventListener('load', () => {
+  updatePreview();
+  const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
+  if (isLocal) {
+    document.body.classList.add('server-mode');
+    document.getElementById('btnMP4').title = 'Exportar como MP4';
+  } else {
+    document.getElementById('btnMP4').title = 'Inicie o servidor: npm start';
+  }
+});
+window.addEventListener('resize', updatePreview);
+</script>
+</body>
+</html>
